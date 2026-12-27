@@ -43,7 +43,7 @@ async function main() {
     shot('collision.png', {}, send('show', { texts: {}, edit: true }) + `document.getElementById('ybnsTab').click();` + send('ybns', [
         { resource: 'map_a', rel: 'stream/quack_floor.ybn', name: 'quack_floor.ybn', copies: 2, faces: 4 }, { resource: 'map_b', rel: 'stream/quack_floor.ybn', name: 'quack_floor.ybn', copies: 2, faces: 4 },
         { resource: 'map_a', rel: 'stream/empty.ybn', name: 'empty.ybn', copies: 1, faces: 0 }]) + send('world', [{ resource: 'map_a', rel: 'stream/quack_floor.ybn', found: 2, of: 4 }, { resource: 'map_b', rel: 'stream/quack_floor.ybn', found: 4, of: 4 }]))
-    shot('paint.png', {}, send('paint', { surfaces: ['DEFAULT', 'CONCRETE', 'CONCRETE_POTHOLE', 'TARMAC', 'WOOD_SOLID_SMALL'], type: 1, flags: 32 }))
+    shot('paint.png', {}, send('paint', { surfaces: ['DEFAULT', 'CONCRETE', 'CONCRETE_POTHOLE', 'TARMAC', 'WOOD_SOLID_SMALL'], type: 1, flags: 32, count: 2, file: 'quack_floor.ybn', resource: 'map_b' }))
     shot('context.png', {}, send('menu', { x: 0.2, y: 0.4, items: [{ id: 'ground', label: 'Snap to ground', key: 'B' }, { id: 'save', label: 'Save', key: 'Enter' }, { id: 'remove', label: 'Remove', key: 'Delete', danger: true }, { id: 'next', label: 'Next copy here', key: 'Q' }] }))
     shot('settings.png', {}, send('show', { texts: ptTexts(), locale: 'pt-pt', distance: 150, ace: false, switches: { editProps: true, buryProps: false } }) + `document.querySelector('[data-tab=settings]').click();`)
     shot('backups.png', {}, `document.querySelector('[data-tab=backups]').click();`)
