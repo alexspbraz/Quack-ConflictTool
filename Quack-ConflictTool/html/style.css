@@ -13,7 +13,7 @@ body { margin: 0; font: 1rem/1.35 "Segoe UI", system-ui, sans-serif; color: var(
 #panel.left { right: auto; left: 1vh; }
 header { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .375rem .5rem .375rem .75rem; border-bottom: 2px solid var(--pink); }
 .brand { display: flex; align-items: center; gap: .375rem; min-width: 0; }
-.duck { width: 3rem; height: 3rem; flex: none; }
+.duck { width: 1.625rem; height: 1.625rem; flex: none; }
 h1 { margin: 0; white-space: nowrap; font-size: 1rem; font-weight: 600; }
 
 #status, #restart { margin: 0; padding: .375rem .75rem; font-size: .8125rem; border-bottom: 1px solid var(--line); }
