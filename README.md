@@ -73,9 +73,6 @@ a map file. The fixes that do are [experimental](READMORE.md#experimental-fixes)
 <p>
   <img src="docs/ingame-editor.jpg" alt="The world editor on a doubled bench, with its right click menu" width="100%">
 </p>
-<p>
-  <img src="docs/menu-list.png" alt="The conflict list with two entries open" width="460">
-</p>
 
 - **Highlight**: open a finding to see it drawn in the world, up to 150 m away (`Config.MarkerDistance`).
 - **Markers**: tick **Markers** to show them in the world. Right click one, with no weapon in hand, to go there,
