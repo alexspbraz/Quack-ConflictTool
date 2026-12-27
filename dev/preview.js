@@ -1,5 +1,5 @@
 // Screenshots the menu with a real scan of the fixtures: node dev/preview.js  (headless Edge)
-// Writes docs/menu-list.png, docs/menu-pt.png and docs/backups.png.
+// Writes the menu pictures into docs/.
 const fs = require('fs')
 const os = require('os')
 const path = require('path')
@@ -36,18 +36,11 @@ async function main() {
     }
     fs.mkdirSync(docs, { recursive: true })
     const click = text => `[...document.querySelectorAll('.head')].find(h=>h.textContent.includes(${JSON.stringify(text)})).click();`
-    shot('menu-list.png', {}, click('shared_city.ymap') + click('map_a.ymap + map_b.ymap'))
     shot('menu-pt.png', ptTexts(), click('b_types.ytyp') + click('map_b'))
-    shot('first.png', {}, send('results', { list: [], summary: {}, done: true }))
-    shot('grouped.png', {}, `document.getElementById('grouped').click();`)
     shot('collision.png', {}, send('show', { texts: {}, edit: true }) + `document.getElementById('ybnsTab').click();` + send('ybns', [
         { resource: 'map_a', rel: 'stream/quack_floor.ybn', name: 'quack_floor.ybn', copies: 2, faces: 4 }, { resource: 'map_b', rel: 'stream/quack_floor.ybn', name: 'quack_floor.ybn', copies: 2, faces: 4 },
         { resource: 'map_a', rel: 'stream/empty.ybn', name: 'empty.ybn', copies: 1, faces: 0 }]) + send('world', [{ resource: 'map_a', rel: 'stream/quack_floor.ybn', found: 2, of: 4 }, { resource: 'map_b', rel: 'stream/quack_floor.ybn', found: 4, of: 4 }]))
     shot('paint.png', {}, send('paint', { surfaces: ['DEFAULT', 'CONCRETE', 'CONCRETE_POTHOLE', 'TARMAC', 'WOOD_SOLID_SMALL'], type: 1, flags: 32, count: 2, file: 'quack_floor.ybn', resource: 'map_b' }))
-    shot('context.png', {}, send('menu', { x: 0.2, y: 0.4, items: [{ id: 'ground', label: 'Snap to ground', key: 'B' }, { id: 'save', label: 'Save', key: 'Enter' }, { id: 'remove', label: 'Remove', key: 'Delete', danger: true }, { id: 'next', label: 'Next copy here', key: 'Q' }] }))
-    shot('settings.png', {}, send('show', { texts: ptTexts(), locale: 'pt-pt', distance: 150, ace: false, switches: { editProps: true, buryProps: false } }) + `document.querySelector('[data-tab=settings]').click();`)
-    shot('backups.png', {}, `document.querySelector('[data-tab=backups]').click();`)
-    shot('messages.png', ptTexts(), send('notice', ['Props shown again.']) + send('notice', ['The server blocked the write to %s. Add these lines to server.cfg, then restart the server.', 'map_a', 'add_filesystem_permission Quack-ConflictTool write map_a']) + send('notice', ['Something went wrong: %s', 'that move is not possible']))
     shot('details.png', {}, `document.querySelector('[data-tab=info]').click();`)
 }
 main()
