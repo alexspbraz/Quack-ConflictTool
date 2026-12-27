@@ -25,12 +25,12 @@ async function main() {
     const shot = (name, texts, after) => {
         const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qct-ui-'))
         fs.cpSync(path.join(RES, 'html'), tmp, { recursive: true })
-        const script = `document.documentElement.style.background='#3c4636';${send('show', { texts })}${send('results', { list, summary, done: true })}${after || ''}`
-        // a plain colour stands in for the game; a narrow 2x window crops to the menu
+        const script = `${send('show', { texts })}${send('results', { list, summary, done: true })}${after || ''}`
+        // the menu fills the window, so the picture holds nothing else
         const page = fs.readFileSync(path.join(tmp, 'index.html'), 'utf8')
-            .replace('</body>', `<script>${script}</script></body>`)
+            .replace('</body>', `<style>#panel,#panel.left{top:0;right:0;left:0;width:auto;height:100vh}</style><script>${script}</script></body>`)
         fs.writeFileSync(path.join(tmp, 'shot.html'), page)
-        execFileSync(EDGE, ['--headless=new', '--disable-gpu', `--user-data-dir=${path.join(tmp, 'profile')}`, '--window-size=560,860', '--hide-scrollbars',
+        execFileSync(EDGE, ['--headless=new', '--disable-gpu', `--user-data-dir=${path.join(tmp, 'profile')}`, '--window-size=500,810', '--hide-scrollbars',
             '--force-device-scale-factor=2', `--screenshot=${path.join(docs, name)}`, `file:///${tmp.replace(/\\/g, '/')}/shot.html`], { stdio: 'ignore' })
         try { fs.rmSync(tmp, { recursive: true, force: true }) } catch {} // Edge can still hold the profile
     }
