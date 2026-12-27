@@ -1,0 +1,11 @@
+node_modules/
+# written by the resource on the server
+Quack-ConflictTool/data/
+Quack-ConflictTool/exports/
+__pycache__/
+dev/ingame/last-run.log
+
+# local notes, not published
+CLAUDE.md
+AGENTS.md
+PROJECT_CONTEXT.md

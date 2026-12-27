@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.ymap binary
+*.ytyp binary
+*.ybn binary
+*.ytd binary
+*.png binary
+*.jpg binary
+# release downloads hold only the resource folder
+/dev export-ignore
+/docs export-ignore

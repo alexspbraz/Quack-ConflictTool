@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/",
+    "fixtures": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File make-fixtures.ps1"
+  },
+  "devDependencies": { "luaparse": "^0.3.1" }
+}
