@@ -1,5 +1,5 @@
 // Screenshots the menu with a real scan of the fixtures: node dev/preview.js  (headless Edge)
-// Writes the menu pictures into docs/.
+// Writes the menu pictures into dev/preview/ (not in git).
 const fs = require('fs')
 const os = require('os')
 const path = require('path')
@@ -8,7 +8,7 @@ const { RES } = require('./load')
 const { scanFolder } = require('./scan-folder')
 
 const EDGE = process.env.EDGE || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
-const docs = path.join(__dirname, '..', 'docs')
+const out = path.join(__dirname, 'preview')
 
 function ptTexts() {
     const text = fs.readFileSync(path.join(RES, 'locales', 'pt-pt.lua'), 'utf8')
@@ -31,10 +31,10 @@ async function main() {
             .replace('</body>', `<style>#panel,#panel.left{top:0;right:0;left:0;width:auto;height:100vh}</style><script>${script}</script></body>`)
         fs.writeFileSync(path.join(tmp, 'shot.html'), page)
         execFileSync(EDGE, ['--headless=new', '--disable-gpu', `--user-data-dir=${path.join(tmp, 'profile')}`, '--window-size=500,810', '--hide-scrollbars',
-            '--force-device-scale-factor=2', `--screenshot=${path.join(docs, name)}`, `file:///${tmp.replace(/\\/g, '/')}/shot.html`], { stdio: 'ignore' })
+            '--force-device-scale-factor=2', `--screenshot=${path.join(out, name)}`, `file:///${tmp.replace(/\\/g, '/')}/shot.html`], { stdio: 'ignore' })
         try { fs.rmSync(tmp, { recursive: true, force: true }) } catch {} // Edge can still hold the profile
     }
-    fs.mkdirSync(docs, { recursive: true })
+    fs.mkdirSync(out, { recursive: true })
     const click = text => `[...document.querySelectorAll('.head')].find(h=>h.textContent.includes(${JSON.stringify(text)})).click();`
     shot('menu-pt.png', ptTexts(), click('b_types.ytyp') + click('map_b'))
     shot('collision.png', {}, send('show', { texts: {}, edit: true }) + `document.getElementById('ybnsTab').click();` + send('ybns', [

@@ -4,6 +4,7 @@ Quack-ConflictTool/data/
 Quack-ConflictTool/exports/
 __pycache__/
 dev/ingame/last-run.log
+dev/preview/
 
 # local notes, not published
 CLAUDE.md

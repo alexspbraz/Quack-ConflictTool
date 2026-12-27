@@ -220,7 +220,7 @@ def prepare(reuse):
     shutil.copytree(REPO / 'dev' / 'ingame' / 'qct_test', RES / 'qct_test', dirs_exist_ok=True)
     config = RES / 'Quack-ConflictTool' / 'config.lua'
     text = config.read_text('utf-8').replace("Config.Key = ''", "Config.Key = 'F7'")
-    # on the experimental branch every file-rewriting fix is switched on
+    # the test copy has every file-rewriting fix switched on
     text = re.sub(r'(buryProps|disableOccluders|mergeYmaps|dedupeArchetypes|renameModels|editProps|mergeCollision|mergeModels|moveInteriors) = false', r'\1 = true', text)
     # proof of what runs: a restart can leave the old script in place, so both sides say which copy they loaded
     global stamp

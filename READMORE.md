@@ -193,7 +193,7 @@ python hide_test.py      # the client's hide script, needs: pip install lupa
 python highlight_test.py # the boxes drawn in the world
 node scan-folder.js <resources folder>     # scan without a server
 node natives.js [folder with natives*.json]  # default: ../../Quack-CCTVEditor/dev/natives
-node preview.js                            # screenshots into docs/
+node preview.js                            # screenshots into dev/preview/
 ```
 
 The test maps in `dev/fixtures` are written by CodeWalker (`npm run fixtures`), so the parsers are tested against
