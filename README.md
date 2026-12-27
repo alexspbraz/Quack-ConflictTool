@@ -72,7 +72,7 @@ a map file. The fixes that do are [experimental](READMORE.md#experimental-fixes)
 
 <p>
   <img src="docs/ingame-editor.jpg" alt="The world editor on a doubled bench, with its right click menu" height="260" align="top">
-  <img src="docs/menu.png" alt="The conflict list with two entries open" height="260" align="top">
+  <img src="docs/menu-list.png" alt="The conflict list with two entries open" height="260" align="top">
 </p>
 
 - **Highlight**: open a finding to see it drawn in the world, up to 150 m away (`Config.MarkerDistance`).

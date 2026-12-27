@@ -1,5 +1,5 @@
 // Screenshots the menu with a real scan of the fixtures: node dev/preview.js  (headless Edge)
-// Writes docs/menu.png, docs/menu-pt.png and docs/backups.png.
+// Writes docs/menu-list.png, docs/menu-pt.png and docs/backups.png.
 const fs = require('fs')
 const os = require('os')
 const path = require('path')
@@ -36,7 +36,7 @@ async function main() {
     }
     fs.mkdirSync(docs, { recursive: true })
     const click = text => `[...document.querySelectorAll('.head')].find(h=>h.textContent.includes(${JSON.stringify(text)})).click();`
-    shot('menu.png', {}, click('shared_city.ymap') + click('map_a.ymap + map_b.ymap'))
+    shot('menu-list.png', {}, click('shared_city.ymap') + click('map_a.ymap + map_b.ymap'))
     shot('menu-pt.png', ptTexts(), click('b_types.ytyp') + click('map_b'))
     shot('first.png', {}, send('results', { list: [], summary: {}, done: true }))
     shot('grouped.png', {}, `document.getElementById('grouped').click();`)
